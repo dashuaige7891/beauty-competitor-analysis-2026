@@ -1,0 +1,11 @@
+﻿brand_key,brand_name,products,single_products,variants,median_price,p25_price,p75_price,discount_product_share,median_discount_pct,sold_out_variant_share,new_2026_share,set_share,avg_variants,price_rank
+patmcgrath,Pat McGrath Labs,109,56,508,39.0,34.75,63.75,0.1786,0.2821,0.3248,0.1835,0.4862,4.66,1
+ilia,Ilia,75,48,325,37.5,27.0,50.5,0.0208,0.2,0.0677,0.4267,0.36,4.33,2
+saie,Saie,64,35,236,29.0,24.0,32.0,0.0571,0.2207,0.2119,0.2656,0.4531,3.69,3
+glossier,Glossier,74,56,266,26.0,20.0,34.25,0.125,0.3071,0.0226,0.2162,0.2432,3.59,4
+summerfridays,Summer Fridays,139,96,165,26.0,24.0,36.5,0.0104,0.1667,0.2061,0.5755,0.3094,1.19,5
+kosas,Kosas,66,38,297,25.5,22.0,33.5,0.0,0.0,0.1414,0.3182,0.4242,4.5,6
+tower28,Tower 28,57,32,222,20.0,17.5,28.0,0.0625,0.3929,0.0946,0.3509,0.4386,3.89,7
+kylie,Kylie Cosmetics,204,78,637,17.5,14.7,23.6,0.7821,0.3,0.2041,0.3088,0.6176,3.12,8
+rarebeauty,Rare Beauty,103,83,466,16.8,14.4,22.4,1.0,0.2,0.294,0.3495,0.1942,4.52,9
+colourpop,ColourPop,1091,930,1091,10.0,9.0,14.0,0.0129,0.3,0.0623,0.3254,0.1476,1.0,10

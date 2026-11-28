@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+*.log
+
+# 原始抓取数据和数据库不提交
+data/raw/*
+!data/raw/.gitkeep
+data/*.db
+
+# 保留清洗后的小体积 CSV
+!data/processed/*.csv
