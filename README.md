@@ -13,6 +13,7 @@
 - **两层数据模型**：商品表 + 变体表，支持价格带、色号宽度、套装/单品拆分。
 - **14 条 SQL**：窗口函数、CTE、条件聚合、`HAVING`、`NULLIF`，覆盖品牌总览到新品价格变化。
 - **9 张图表**：价格定位、价格带、促销强度、上新节奏、品类结构、价格热力图、售罄率、套装溢价、新品价格变化。
+- **Excel 汇总表**：11 个 sheet，覆盖核心指标、品牌总览、价格带、促销、上新、套装、售罄、尾数、新品价格、色号宽度，可直接用于汇报。
 - **结论可落地**：给出价格带选择、促销节奏、套装设计、色号宽度建议。
 
 ## 核心结果
@@ -88,6 +89,9 @@ python scripts/03_charts.py
 
 # 4. 执行 14 条 SQL，导出 Markdown
 python scripts/04_run_sql.py
+
+# 5. 导出 Excel 汇总表（11 个 sheet）
+python scripts/05_export_excel.py
 ```
 
 产物：
@@ -95,6 +99,7 @@ python scripts/04_run_sql.py
 - `data/catalog.db`：SQLite 分析库（不提交）
 - `data/processed/products.csv`、`variants.csv`、`brand_summary.csv`
 - `docs/images/*.png`
+- `report/analysis_summary.xlsx`：11 个 sheet 的 Excel 汇总表
 - `report/sql_results.md`
 - `report/analysis_report.md`
 
@@ -107,7 +112,8 @@ beauty-competitor-2026/
 │   ├── 01_scrape_catalog.py   # 抓取 Shopify 公开目录
 │   ├── 02_build_db.py         # 清洗、分类、建库
 │   ├── 03_charts.py           # 9 张图表
-│   └── 04_run_sql.py          # 执行 SQL 并导出 Markdown
+│   ├── 04_run_sql.py          # 执行 SQL 并导出 Markdown
+│   └── 05_export_excel.py     # 导出 Excel 汇总表
 ├── sql/
 │   └── analysis.sql           # 14 条分析 SQL
 ├── data/
@@ -117,6 +123,7 @@ beauty-competitor-2026/
 ├── docs/images/               # 图表
 ├── report/
 │   ├── analysis_report.md     # 完整报告
+│   ├── analysis_summary.xlsx  # Excel 汇总表
 │   └── sql_results.md         # SQL 结果
 ├── requirements.txt
 └── README.md
@@ -149,6 +156,6 @@ beauty-competitor-2026/
 > - 抓取 10 个美妆品牌 Shopify 公开商品目录（2,217 个商品、4,613 个变体），用 `country=US` 统一美元口径，按商品/变体两层建模。
 > - 用 SQL 窗口函数、CTE、条件聚合完成品牌价格定位、价格带、折扣深度、上新节奏、套装溢价、售罄率等 14 项分析。
 > - 发现 \$20–30 为最拥挤价格带；黑五 Rare Beauty 100%、Kylie 78.2% 挂划线价，而 Kosas 0%、ColourPop 1.3%；套装溢价 Kylie +282%、ColourPop +185%。
-> - 输出 9 张图表和竞品定价报告，给出价格带选择、促销节奏、套装设计、色号宽度建议。
+> - 输出 9 张图表、Excel 汇总表和竞品定价报告，给出价格带选择、促销节奏、套装设计、色号宽度建议。
 
 面试时主动说明：数据是公开商品目录，不含订单和用户；售罄率不等于销量，划线价不等于成交价。这句话能挡住大部分“数据哪来的”追问。

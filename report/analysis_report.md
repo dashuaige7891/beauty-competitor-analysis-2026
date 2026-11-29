@@ -273,6 +273,9 @@ python scripts/03_charts.py
 
 # 5. 执行 SQL 并导出 Markdown
 python scripts/04_run_sql.py
+
+# 6. 导出 Excel 汇总表
+python scripts/05_export_excel.py
 ```
 
 产物：
@@ -280,6 +283,7 @@ python scripts/04_run_sql.py
 - `data/catalog.db`：SQLite 分析库（不提交）
 - `data/processed/*.csv`：清洗后的商品/变体/品牌汇总
 - `docs/images/*.png`：9 张图表
+- `report/analysis_summary.xlsx`：11 个 sheet 的 Excel 汇总表
 - `report/sql_results.md`：14 条 SQL 的执行结果
 - `report/analysis_report.md`：本报告
 
@@ -290,6 +294,6 @@ python scripts/04_run_sql.py
 > - 抓取 10 个美妆品牌 Shopify 公开商品目录（2,217 个商品、4,613 个变体），用 `country=US` 统一美元口径，按商品/变体两层建模。
 > - 用 SQL 窗口函数、CTE、条件聚合完成品牌价格定位、价格带、折扣深度、上新节奏、套装溢价、售罄率等 14 项分析。
 > - 发现 \$20–30 为最拥挤价格带；黑五 Rare Beauty 100%、Kylie 78.2% 挂划线价，而 Kosas 0%、ColourPop 1.3%；套装溢价 Kylie +282%、ColourPop +185%。
-> - 输出 9 张图表和竞品定价报告，给出价格带选择、促销节奏、套装设计、色号宽度建议。
+> - 输出 9 张图表、Excel 汇总表和竞品定价报告，给出价格带选择、促销节奏、套装设计、色号宽度建议。
 
 > 面试时主动说明：数据是公开商品目录，不含订单和用户；售罄率不等于销量，划线价不等于成交价。这句话能挡住大部分“数据哪来的”追问。
