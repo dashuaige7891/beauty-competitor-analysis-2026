@@ -9,7 +9,6 @@ import json
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlparse
 
 from curl_cffi import requests
 
