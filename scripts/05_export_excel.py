@@ -119,6 +119,10 @@ def add_kpi_sheet(wb, rows):
 
 
 def main():
+    if not DB.exists():
+        raise SystemExit(
+            "未找到 data/catalog.db，请先运行 scripts/02_build_db.py 生成分析库。"
+        )
     summary = query("SELECT * FROM brand_summary ORDER BY median_price")
     products = query("""
         SELECT * FROM products

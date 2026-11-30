@@ -16,6 +16,10 @@ PATTERN = re.compile(r"^-- === (\d{2} .+?) ===$", re.M)
 
 
 def main():
+    if not DB_PATH.exists():
+        raise SystemExit(
+            "未找到 data/catalog.db，请先运行 scripts/02_build_db.py 生成分析库。"
+        )
     text = SQL_PATH.read_text(encoding="utf-8")
     matches = list(PATTERN.finditer(text))
     if not matches:

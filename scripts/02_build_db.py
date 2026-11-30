@@ -22,8 +22,6 @@ RAW = BASE / "data" / "raw"
 PROCESSED = BASE / "data" / "processed"
 DB_PATH = BASE / "data" / "catalog.db"
 PROCESSED.mkdir(parents=True, exist_ok=True)
-if DB_PATH.exists():
-    DB_PATH.unlink()
 
 BRAND_META = {b["key"]: b for b in BRANDS}
 
@@ -94,10 +92,18 @@ def price_ending(price: float) -> str:
 
 
 def main():
+    files = [f for f in sorted(RAW.glob("*.json")) if f.name != "scrape_log.json"]
+    if not files:
+        raise SystemExit(
+            f"未找到原始 JSON：{RAW}\n"
+            "请先运行 scripts/01_scrape_catalog.py 抓取数据，"
+            "或从完整数据目录复制 data/raw/*.json 后再运行本脚本。"
+        )
+    if DB_PATH.exists():
+        DB_PATH.unlink()
+
     product_rows, variant_rows = [], []
-    for file in sorted(RAW.glob("*.json")):
-        if file.name == "scrape_log.json":
-            continue
+    for file in files:
         data = json.loads(file.read_text(encoding="utf-8"))
         brand_key = data["brand_key"]
         brand_name = data["brand"]

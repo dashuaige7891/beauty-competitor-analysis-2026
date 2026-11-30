@@ -16,6 +16,11 @@ DB = BASE / "data" / "catalog.db"
 OUT = BASE / "docs" / "images"
 OUT.mkdir(parents=True, exist_ok=True)
 
+if not DB.exists():
+    raise SystemExit(
+        "未找到 data/catalog.db，请先运行 scripts/02_build_db.py 生成分析库。"
+    )
+
 # 中文字体：优先 Windows 黑体，其次 Noto Sans CJK
 for font_path in [
     "/mnt/c/Windows/Fonts/simhei.ttf",
