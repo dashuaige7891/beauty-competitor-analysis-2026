@@ -132,9 +132,9 @@ def main():
         "products": int(query("SELECT COUNT(*) AS n FROM products").iloc[0].n),
         "variants": int(query("SELECT COUNT(*) AS n FROM variants").iloc[0].n),
         "beauty": len(products),
-        "single": int((products.is_set == 0).sum()),
-        "sets": int((products.is_set == 1).sum()),
-        "new": int((products.is_new_2026 == 1).sum()),
+        "single": int(len(products[products["is_set"] == 0])),
+        "sets": int(len(products[products["is_set"] == 1])),
+        "new": int(len(products[products["is_new_2026"] == 1])),
     }
     ending_dot = int(query("SELECT products FROM price_endings WHERE price_ending = '.00'").iloc[0, 0])
     ending_total = int(query("SELECT SUM(products) AS n FROM price_endings").iloc[0].n)
